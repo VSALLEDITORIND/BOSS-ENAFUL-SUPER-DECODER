@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Enaful Code Decoder</title>
+    <style>
+        body { font-family: 'Courier New', monospace; background: #0a0a0a; color: #00ffcc; text-align: center; padding: 50px; }
+        .container { background: #1a1a1a; padding: 30px; border-radius: 20px; box-shadow: 0 0 20px #00ffcc; display: inline-block; width: 85%; }
+        textarea { width: 100%; height: 200px; background: #000; color: #fff; border: 1px solid #00ffcc; border-radius: 10px; padding: 10px; font-size: 14px; margin-bottom: 20px; outline: none; }
+        button { background: #00ffcc; color: #000; padding: 15px 30px; border: none; cursor: pointer; font-weight: bold; font-size: 16px; border-radius: 5px; transition: 0.3s; }
+        button:hover { background: #fff; box-shadow: 0 0 15px #fff; }
+        h1 { text-shadow: 0 0 10px #00ffcc; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔓 BOSS ENAFUL CODE DECODER</h1>
+        <p>হিজিবিজি বা এনক্রিপ্টেড কোড নিচে পেস্ট করুন:</p>
+        <textarea id="inputCode" placeholder="হিজিবিজি কোডটি এখানে দিন..."></textarea><br>
+        <button onclick="decrypt()">কোড উদ্ধার করুন (Decode)</button>
+        
+        <h3>✨ উদ্ধারকৃত আসল কোড:</h3>
+        <textarea id="outputCode" readonly placeholder="আসল কোডটি এখানে দেখা যাবে..."></textarea>
+    </div>
+
+    <script>
+        function decrypt() {
+            let input = document.getElementById('inputCode').value;
+            if(!input) return alert("আগে কোড দিন বস!");
+
+            try {
+                // ১. কোড থেকে এনক্রিপ্টেড অংশটি খুঁজে বের করা (যদি স্ক্রিপ্ট ট্যাগসহ থাকে)
+                let secretData = "";
+                if(input.includes('let secret = "')) {
+                    secretData = input.split('let secret = "')[1].split('"')[0];
+                } else {
+                    secretData = input; // যদি সরাসরি শুধু হিজিবিজি টেক্সট দেয়
+                }
+
+                // ২. ডিক্রিপশন লজিক (Base64 decode)
+                let decoded = decodeURIComponent(escape(atob(secretData)));
+
+                // ৩. আউটপুটে দেখানো
+                document.getElementById('outputCode').value = decoded;
+            } catch (err) {
+                alert("ভুল কোড দিয়েছেন বস! এটি ডিকোড করা সম্ভব হচ্ছে না।");
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>
